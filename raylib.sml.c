@@ -210,7 +210,7 @@ value raylib_SetWindowFocused(value unit)
 /*
 value raylib_GetWindowHandle(value unit)
 {
-    void * result = GetWindowHandle();
+    void* result = GetWindowHandle();
     return UNKNOWN(result);
 }
 */
@@ -714,7 +714,7 @@ value raylib_GetRandomValue(value min, value max)
 /*
 value raylib_LoadRandomSequence(value count, value min, value max)
 {
-    int * result = LoadRandomSequence(UNKNOWN(count), Int_val(min), Int_val(max));
+    int* result = LoadRandomSequence(UNKNOWN(count), Int_val(min), Int_val(max));
     return UNKNOWN(result);
 }
 */
@@ -748,9 +748,9 @@ value raylib_OpenURL(value url)
 }
 
 /*
-value raylib_TraceLog(value logLevel, value text, value args)
+value raylib_TraceLog(value logLevel, value text)
 {
-    TraceLog(Int_val(logLevel), String_val(text), UNKNOWN(args));
+    TraceLog(Int_val(logLevel), String_val(text));
     return Val_unit;
 }
 */
@@ -764,7 +764,7 @@ value raylib_SetTraceLogLevel(value logLevel)
 /*
 value raylib_MemAlloc(value size)
 {
-    void * result = MemAlloc(UNKNOWN(size));
+    void* result = MemAlloc(UNKNOWN(size));
     return UNKNOWN(result);
 }
 */
@@ -772,7 +772,7 @@ value raylib_MemAlloc(value size)
 /*
 value raylib_MemRealloc(value ptr, value size)
 {
-    void * result = MemRealloc(UNKNOWN(ptr), UNKNOWN(size));
+    void* result = MemRealloc(UNKNOWN(ptr), UNKNOWN(size));
     return UNKNOWN(result);
 }
 */
@@ -828,7 +828,7 @@ value raylib_SetSaveFileTextCallback(value callback)
 /*
 value raylib_LoadFileData(value fileName, value dataSize)
 {
-    unsigned char * result = LoadFileData(String_val(fileName), UNKNOWN(dataSize));
+    unsigned char* result = LoadFileData(String_val(fileName), UNKNOWN(dataSize));
     return UNKNOWN(result);
 }
 */
@@ -860,7 +860,7 @@ value raylib_ExportDataAsCode(value data, value dataSize, value fileName)
 /*
 value raylib_LoadFileText(value fileName)
 {
-    char * result = LoadFileText(String_val(fileName));
+    char* result = LoadFileText(String_val(fileName));
     return UNKNOWN(result);
 }
 */
@@ -1020,7 +1020,7 @@ value raylib_UnloadDroppedFiles(value files)
 /*
 value raylib_GetFileModTime(value fileName)
 {
-    long result = GetFileModTime(String_val(fileName));
+    long int result = GetFileModTime(String_val(fileName));
     return UNKNOWN(result);
 }
 */
@@ -1028,7 +1028,7 @@ value raylib_GetFileModTime(value fileName)
 /*
 value raylib_CompressData(value data, value dataSize, value compDataSize)
 {
-    unsigned char * result = CompressData(UNKNOWN(data), Int_val(dataSize), UNKNOWN(compDataSize));
+    unsigned char* result = CompressData(UNKNOWN(data), Int_val(dataSize), UNKNOWN(compDataSize));
     return UNKNOWN(result);
 }
 */
@@ -1036,7 +1036,7 @@ value raylib_CompressData(value data, value dataSize, value compDataSize)
 /*
 value raylib_DecompressData(value compData, value compDataSize, value dataSize)
 {
-    unsigned char * result = DecompressData(UNKNOWN(compData), Int_val(compDataSize), UNKNOWN(dataSize));
+    unsigned char* result = DecompressData(UNKNOWN(compData), Int_val(compDataSize), UNKNOWN(dataSize));
     return UNKNOWN(result);
 }
 */
@@ -1044,7 +1044,7 @@ value raylib_DecompressData(value compData, value compDataSize, value dataSize)
 /*
 value raylib_EncodeDataBase64(value data, value dataSize, value outputSize)
 {
-    char * result = EncodeDataBase64(UNKNOWN(data), Int_val(dataSize), UNKNOWN(outputSize));
+    char* result = EncodeDataBase64(UNKNOWN(data), Int_val(dataSize), UNKNOWN(outputSize));
     return UNKNOWN(result);
 }
 */
@@ -1052,7 +1052,7 @@ value raylib_EncodeDataBase64(value data, value dataSize, value outputSize)
 /*
 value raylib_DecodeDataBase64(value data, value outputSize)
 {
-    unsigned char * result = DecodeDataBase64(UNKNOWN(data), UNKNOWN(outputSize));
+    unsigned char* result = DecodeDataBase64(UNKNOWN(data), UNKNOWN(outputSize));
     return UNKNOWN(result);
 }
 */
@@ -1068,7 +1068,7 @@ value raylib_ComputeCRC32(value data, value dataSize)
 /*
 value raylib_ComputeMD5(value data, value dataSize)
 {
-    unsigned int * result = ComputeMD5(UNKNOWN(data), Int_val(dataSize));
+    unsigned int* result = ComputeMD5(UNKNOWN(data), Int_val(dataSize));
     return UNKNOWN(result);
 }
 */
@@ -1076,7 +1076,7 @@ value raylib_ComputeMD5(value data, value dataSize)
 /*
 value raylib_ComputeSHA1(value data, value dataSize)
 {
-    unsigned int * result = ComputeSHA1(UNKNOWN(data), Int_val(dataSize));
+    unsigned int* result = ComputeSHA1(UNKNOWN(data), Int_val(dataSize));
     return UNKNOWN(result);
 }
 */
@@ -1458,7 +1458,7 @@ value raylib_SetShapesTexture(value texture, value source)
 /*
 value raylib_GetShapesTexture(value unit)
 {
-    Texture2D result = GetShapesTexture();
+    Texture2D {aka Texture} result = GetShapesTexture();
     return UNKNOWN(result);
 }
 */
@@ -2040,7 +2040,7 @@ value raylib_ExportImage(value image, value fileName)
 /*
 value raylib_ExportImageToMemory(value image, value fileType, value fileSize)
 {
-    unsigned char * result = ExportImageToMemory(UNKNOWN(image), String_val(fileType), UNKNOWN(fileSize));
+    unsigned char* result = ExportImageToMemory(UNKNOWN(image), String_val(fileType), UNKNOWN(fileSize));
     return UNKNOWN(result);
 }
 */
@@ -2368,7 +2368,7 @@ value raylib_ImageColorReplace(value image, value color, value replace)
 /*
 value raylib_LoadImageColors(value image)
 {
-    Color * result = LoadImageColors(UNKNOWN(image));
+    Color* result = LoadImageColors(UNKNOWN(image));
     return UNKNOWN(result);
 }
 */
@@ -2376,7 +2376,7 @@ value raylib_LoadImageColors(value image)
 /*
 value raylib_LoadImagePalette(value image, value maxPaletteSize, value colorCount)
 {
-    Color * result = LoadImagePalette(UNKNOWN(image), Int_val(maxPaletteSize), UNKNOWN(colorCount));
+    Color* result = LoadImagePalette(UNKNOWN(image), Int_val(maxPaletteSize), UNKNOWN(colorCount));
     return UNKNOWN(result);
 }
 */
@@ -2592,7 +2592,7 @@ value raylib_ImageDrawTextEx(value dst, value font, value text, value position, 
 /*
 value raylib_LoadTexture(value fileName)
 {
-    Texture2D result = LoadTexture(String_val(fileName));
+    Texture2D {aka Texture} result = LoadTexture(String_val(fileName));
     return UNKNOWN(result);
 }
 */
@@ -2600,7 +2600,7 @@ value raylib_LoadTexture(value fileName)
 /*
 value raylib_LoadTextureFromImage(value image)
 {
-    Texture2D result = LoadTextureFromImage(UNKNOWN(image));
+    Texture2D {aka Texture} result = LoadTextureFromImage(UNKNOWN(image));
     return UNKNOWN(result);
 }
 */
@@ -2608,7 +2608,7 @@ value raylib_LoadTextureFromImage(value image)
 /*
 value raylib_LoadTextureCubemap(value image, value layout)
 {
-    TextureCubemap result = LoadTextureCubemap(UNKNOWN(image), Int_val(layout));
+    TextureCubemap {aka Texture} result = LoadTextureCubemap(UNKNOWN(image), Int_val(layout));
     return UNKNOWN(result);
 }
 */
@@ -2616,7 +2616,7 @@ value raylib_LoadTextureCubemap(value image, value layout)
 /*
 value raylib_LoadRenderTexture(value width, value height)
 {
-    RenderTexture2D result = LoadRenderTexture(Int_val(width), Int_val(height));
+    RenderTexture2D {aka RenderTexture} result = LoadRenderTexture(Int_val(width), Int_val(height));
     return UNKNOWN(result);
 }
 */
@@ -2906,7 +2906,7 @@ value raylib_IsFontValid(value font)
 /*
 value raylib_LoadFontData(value fileData, value dataSize, value fontSize, value codepoints, value codepointCount, value type)
 {
-    GlyphInfo * result = LoadFontData(UNKNOWN(fileData), Int_val(dataSize), Int_val(fontSize), UNKNOWN(codepoints), Int_val(codepointCount), Int_val(type));
+    GlyphInfo* result = LoadFontData(UNKNOWN(fileData), Int_val(dataSize), Int_val(fontSize), UNKNOWN(codepoints), Int_val(codepointCount), Int_val(type));
     return UNKNOWN(result);
 }
 */
@@ -3034,7 +3034,7 @@ value raylib_GetGlyphAtlasRec(value font, value codepoint)
 /*
 value raylib_LoadUTF8(value codepoints, value length)
 {
-    char * result = LoadUTF8(UNKNOWN(codepoints), Int_val(length));
+    char* result = LoadUTF8(UNKNOWN(codepoints), Int_val(length));
     return UNKNOWN(result);
 }
 */
@@ -3050,7 +3050,7 @@ value raylib_UnloadUTF8(value text)
 /*
 value raylib_LoadCodepoints(value text, value count)
 {
-    int * result = LoadCodepoints(String_val(text), UNKNOWN(count));
+    int* result = LoadCodepoints(String_val(text), UNKNOWN(count));
     return UNKNOWN(result);
 }
 */
@@ -3124,9 +3124,9 @@ value raylib_TextLength(value text)
 */
 
 /*
-value raylib_TextFormat(value text, value args)
+value raylib_TextFormat(value text)
 {
-    const char * result = TextFormat(String_val(text), UNKNOWN(args));
+    const char * result = TextFormat(String_val(text));
     return Val_string(result);
 }
 */
@@ -3140,7 +3140,7 @@ value raylib_TextSubtext(value text, value position, value length)
 /*
 value raylib_TextReplace(value text, value replace, value by)
 {
-    char * result = TextReplace(String_val(text), String_val(replace), String_val(by));
+    char* result = TextReplace(String_val(text), String_val(replace), String_val(by));
     return UNKNOWN(result);
 }
 */
@@ -3148,7 +3148,7 @@ value raylib_TextReplace(value text, value replace, value by)
 /*
 value raylib_TextInsert(value text, value insert, value position)
 {
-    char * result = TextInsert(String_val(text), String_val(insert), Int_val(position));
+    char* result = TextInsert(String_val(text), String_val(insert), Int_val(position));
     return UNKNOWN(result);
 }
 */
@@ -3164,7 +3164,7 @@ value raylib_TextJoin(value textList, value count, value delimiter)
 /*
 value raylib_TextSplit(value text, value delimiter, value count)
 {
-    const char ** result = TextSplit(String_val(text), UNKNOWN(delimiter), UNKNOWN(count));
+    const char** result = TextSplit(String_val(text), UNKNOWN(delimiter), UNKNOWN(count));
     return UNKNOWN(result);
 }
 */
@@ -3674,7 +3674,7 @@ value raylib_GenMeshCubicmap(value cubicmap, value cubeSize)
 /*
 value raylib_LoadMaterials(value fileName, value materialCount)
 {
-    Material * result = LoadMaterials(String_val(fileName), UNKNOWN(materialCount));
+    Material* result = LoadMaterials(String_val(fileName), UNKNOWN(materialCount));
     return UNKNOWN(result);
 }
 */
@@ -3722,7 +3722,7 @@ value raylib_SetModelMeshMaterial(value model, value meshId, value materialId)
 /*
 value raylib_LoadModelAnimations(value fileName, value animCount)
 {
-    ModelAnimation * result = LoadModelAnimations(String_val(fileName), UNKNOWN(animCount));
+    ModelAnimation* result = LoadModelAnimations(String_val(fileName), UNKNOWN(animCount));
     return UNKNOWN(result);
 }
 */
@@ -4056,7 +4056,7 @@ value raylib_WaveFormat(value wave, value sampleRate, value sampleSize, value ch
 /*
 value raylib_LoadWaveSamples(value wave)
 {
-    float * result = LoadWaveSamples(UNKNOWN(wave));
+    float* result = LoadWaveSamples(UNKNOWN(wave));
     return UNKNOWN(result);
 }
 */
